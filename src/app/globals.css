@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@plugin 'lightswind/plugin';
+
+/* Class-based dark mode variant for Tailwind utilities */
+@custom-variant dark (.dark &);
+
+/* ============================================================
+   LIGHT MODE (default)
+   ============================================================ */
+:root {
+  /* Lightswind base overrides */
+  --foreground: 0 0% 5%;
+  --background: 0 0% 95%;
+
+  /* Surfaces */
+  --bg-page: #F2F2F2;
+  --bg-surface: #FFFFFF;
+  --bg-border: #E4E4E4;
+
+  /* Text */
+  --text-primary: #0A0A0A;
+  --text-secondary: #444444;
+  --text-tertiary: #777777;
+  --text-muted: #AAAAAA;
+
+  /* Semantic colors — deeper for readability on light */
+  --lime: #7CB800;
+  --red-error: #E03838;
+  --amber-warning: #D48000;
+  --blue-info: #2563EB;
+
+  /* Neon accents (adapted for light backgrounds) */
+  --neon-green: #7CB800;
+  --neon-red: #CC0033;
+  --neon-blue: #0066CC;
+  --neon-cyan: #0099BB;
+  --neon-yellow: #CC8800;
+  --neon-purple: #7C3AED;
+  --neon-orange: #D45500;
+
+  /* Extended accents */
+  --accent-cyan: #0891B2;
+  --accent-purple: #7C3AED;
+  --accent-orange: #EA580C;
+  --accent-pink: #DB2777;
+}
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+:root.dark {
+  /* Lightswind base overrides */
+  --foreground: 0 0% 100%;
+  --background: 0 0% 0%;
+
+  /* Surfaces */
+  --bg-page: #000000;
+  --bg-surface: #111111;
+  --bg-border: #1A1A1A;
+
+  /* Text */
+  --text-primary: #FFFFFF;
+  --text-secondary: #999999;
+  --text-tertiary: #6e6e6e;
+  --text-muted: #404040;
+
+  /* Semantic colors */
+  --lime: #BFFF00;
+  --red-error: #FF4444;
+  --amber-warning: #F59E0B;
+  --blue-info: #3B82F6;
+
+  /* Neon accents */
+  --neon-green: #BFFF00;
+  --neon-red: #FF0040;
+  --neon-blue: #0080FF;
+  --neon-cyan: #00FFFF;
+  --neon-yellow: #FFAA00;
+  --neon-purple: #8B5CF6;
+  --neon-orange: #FF6600;
+
+  /* Extended accents */
+  --accent-cyan: #06B6D4;
+  --accent-purple: #8B5CF6;
+  --accent-orange: #F97316;
+  --accent-pink: #EC4899;
+}
+
+/* ============================================================
+   NEON PULSE ANIMATION (for FINAI logo)
+   ============================================================ */
+@keyframes neon-pulse {
+  0%, 100% {
+    text-shadow:
+      0 0 4px var(--lime),
+      0 0 12px var(--lime),
+      0 0 24px var(--lime);
+    opacity: 1;
+  }
+  50% {
+    text-shadow:
+      0 0 2px var(--lime),
+      0 0 6px var(--lime);
+    opacity: 0.75;
+  }
+}
+
+.neon-pulse-text {
+  color: var(--lime);
+  animation: neon-pulse 2.5s ease-in-out infinite;
+}
+
+@layer base {
+  html, body {
+    height: 100%;
+  }
+
+  .font-ui {
+    font-family: "Inter", sans-serif;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", monospace;
+  }
+}
+
+@layer utilities {
+  /* Neon text glow utilities */
+  .neon-text-green {
+    color: var(--neon-green);
+    text-shadow: 0 0 8px var(--neon-green), 0 0 20px var(--neon-green);
+  }
+  .neon-text-cyan {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+  }
+  .neon-text-red {
+    color: var(--neon-red);
+    text-shadow: 0 0 8px var(--neon-red), 0 0 20px var(--neon-red);
+  }
+  .neon-text-blue {
+    color: var(--neon-blue);
+    text-shadow: 0 0 8px var(--neon-blue), 0 0 20px var(--neon-blue);
+  }
+
+  /* Neon border glow utilities */
+  .neon-border-green {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--neon-green) 30%, transparent), inset 0 0 8px color-mix(in srgb, var(--neon-green) 5%, transparent);
+  }
+  .neon-border-cyan {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--neon-cyan) 30%, transparent), inset 0 0 8px color-mix(in srgb, var(--neon-cyan) 5%, transparent);
+  }
+  .neon-border-red {
+    border-color: var(--neon-red);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--neon-red) 30%, transparent), inset 0 0 8px color-mix(in srgb, var(--neon-red) 5%, transparent);
+  }
+
+  /* Card hover glow */
+  .card-glow:hover {
+    box-shadow: 0 0 20px color-mix(in srgb, var(--lime) 8%, transparent), 0 0 40px color-mix(in srgb, var(--lime) 4%, transparent);
+    border-color: color-mix(in srgb, var(--lime) 15%, transparent);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+}
