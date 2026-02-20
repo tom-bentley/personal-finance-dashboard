@@ -51,7 +51,7 @@ function MetricCard({
         easing="easeOut"
         animationStyle="gentle"
         className="!justify-start !inline-flex"
-        numberClassName="font-ui text-[32px] font-semibold text-white"
+        numberClassName="font-ui text-[32px] font-semibold text-[var(--text-primary)]"
       />
       <div className="flex items-center gap-1.5">
         <Badge
@@ -75,7 +75,7 @@ const metrics = [
     changeArrow: "↑",
     changePct: "12.5%",
     changeColor: "var(--lime)",
-    accentColor: "#BFFF00",
+    accentColor: "var(--lime)",
   },
   {
     label: "Monthly Income",
@@ -85,7 +85,7 @@ const metrics = [
     changeArrow: "↑",
     changePct: "8.2%",
     changeColor: "var(--lime)",
-    accentColor: "#BFFF00",
+    accentColor: "var(--lime)",
   },
   {
     label: "Spending",
@@ -95,7 +95,7 @@ const metrics = [
     changeArrow: "↓",
     changePct: "5.3%",
     changeColor: "var(--red-error)",
-    accentColor: "#FF4444",
+    accentColor: "var(--red-error)",
   },
   {
     label: "Savings Rate",
@@ -105,7 +105,7 @@ const metrics = [
     changeArrow: "↑",
     changePct: "3.1%",
     changeColor: "var(--lime)",
-    accentColor: "#BFFF00",
+    accentColor: "var(--lime)",
   },
 ];
 

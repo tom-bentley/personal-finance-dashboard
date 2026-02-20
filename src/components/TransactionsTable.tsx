@@ -112,7 +112,7 @@ export default function TransactionsTable() {
     <div className="flex w-full flex-col gap-5 bg-[var(--bg-surface)] p-6">
       {/* Header */}
       <div className="flex w-full items-center justify-between">
-        <span className="font-ui text-base font-semibold text-white">Recent Transactions</span>
+        <span className="font-ui text-base font-semibold text-[var(--text-primary)]">Recent Transactions</span>
         <div className="flex items-center gap-2">
           {/* Status Filter */}
           <div className="flex items-center border border-[var(--bg-border)]">
@@ -122,7 +122,7 @@ export default function TransactionsTable() {
                 onClick={() => setStatusFilter(s)}
                 className={`px-3 py-1.5 font-mono text-[11px] transition-colors ${
                   statusFilter === s
-                    ? "bg-[var(--bg-border)] font-medium text-white"
+                    ? "bg-[var(--bg-border)] font-medium text-[var(--text-primary)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
                 }`}
               >
@@ -139,7 +139,7 @@ export default function TransactionsTable() {
               placeholder="Search..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-28 bg-transparent font-mono text-[11px] text-white outline-none placeholder:text-[var(--text-muted)]"
+              className="w-28 bg-transparent font-mono text-[11px] text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
             />
           </div>
 
@@ -206,7 +206,7 @@ export default function TransactionsTable() {
                   </span>
                 </div>
                 <div className="flex-1">
-                  <span className="font-mono text-[13px] font-normal text-white">
+                  <span className="font-mono text-[13px] font-normal text-[var(--text-primary)]">
                     {tx.description}
                   </span>
                 </div>

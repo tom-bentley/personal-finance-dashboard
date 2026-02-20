@@ -105,6 +105,9 @@ export default function AnalyticsPage() {
   const gridColor = isDark ? "#1A1A1A" : "#E4E4E4";
   const axisColor = isDark ? "#6e6e6e" : "#888888";
   const refLineColor = isDark ? "#2A2A2A" : "#CCCCCC";
+  const limeHex = isDark ? "#BFFF00" : "#7CB800";
+  const redHex = isDark ? "#FF4444" : "#E03838";
+  const purpleHex = isDark ? "#8B5CF6" : "#7C3AED";
 
   // Compute net savings for trendline
   const chartData = chartDataByRange[activeRange].map((d) => ({
@@ -171,8 +174,8 @@ export default function AnalyticsPage() {
                 duration={1.6}
                 easing="easeOut"
                 animationStyle="gentle"
-                className="!text-[32px] !font-semibold !text-white !justify-start !inline-flex font-ui"
-                numberClassName="font-ui !text-[32px] !font-semibold !text-white"
+                className="!text-[32px] !font-semibold !text-[var(--text-primary)] !justify-start !inline-flex font-ui"
+                numberClassName="font-ui !text-[32px] !font-semibold !text-[var(--text-primary)]"
               />
               <div className="flex items-center gap-1.5">
                 <Badge
@@ -207,13 +210,14 @@ export default function AnalyticsPage() {
                   <span className="font-mono text-[11px] text-[var(--text-secondary)]">Expenses</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <div className="h-0.5 w-4 bg-[var(--neon-cyan)] opacity-80" style={{ borderTop: "2px dashed var(--neon-cyan)" }} />
+                  <div className="h-0.5 w-4 opacity-80" style={{ borderTop: `2px dashed ${purpleHex}` }} />
                   <span className="font-mono text-[11px] text-[var(--text-secondary)]">Net</span>
                 </div>
               </div>
             </div>
 
-            <ResponsiveContainer width="100%" height={200}>
+            <div className="flex-1" style={{ minHeight: 0 }}>
+            <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={chartData}
                 stackOffset="sign"
@@ -233,19 +237,20 @@ export default function AnalyticsPage() {
                   tickFormatter={(v) => `$${Math.abs(v / 1000)}k`}
                 />
                 <ReferenceLine y={0} stroke={refLineColor} strokeWidth={1} />
-                <Bar dataKey="income" stackId="a" fill="#BFFF00" radius={[2, 2, 0, 0]} maxBarSize={36} />
-                <Bar dataKey="expense" stackId="a" fill="#FF4444" radius={[0, 0, 2, 2]} maxBarSize={36} />
+                <Bar dataKey="income" stackId="a" fill={limeHex} radius={[2, 2, 0, 0]} maxBarSize={36} />
+                <Bar dataKey="expense" stackId="a" fill={redHex} radius={[0, 0, 2, 2]} maxBarSize={36} />
                 <Line
                   type="monotone"
                   dataKey="net"
-                  stroke="var(--neon-cyan)"
+                  stroke={purpleHex}
                   strokeWidth={2}
                   dot={false}
                   strokeDasharray="5 3"
-                  activeDot={{ r: 3, fill: "var(--neon-cyan)", strokeWidth: 0 }}
+                  activeDot={{ r: 3, fill: purpleHex, strokeWidth: 0 }}
                 />
               </ComposedChart>
             </ResponsiveContainer>
+            </div>
           </div>
 
           {/* Category Breakdown */}
@@ -307,8 +312,8 @@ export default function AnalyticsPage() {
             <AreaChart data={netWorthData} margin={{ top: 4, right: 0, left: -10, bottom: 0 }}>
               <defs>
                 <linearGradient id="netWorthGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#BFFF00" stopOpacity={0.15} />
-                  <stop offset="95%" stopColor="#BFFF00" stopOpacity={0} />
+                  <stop offset="5%" stopColor={limeHex} stopOpacity={0.15} />
+                  <stop offset="95%" stopColor={limeHex} stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid vertical={false} stroke={gridColor} strokeDasharray="3 3" />
@@ -328,11 +333,11 @@ export default function AnalyticsPage() {
               <Area
                 type="monotone"
                 dataKey="value"
-                stroke="#BFFF00"
+                stroke={limeHex}
                 strokeWidth={1.5}
                 fill="url(#netWorthGrad)"
                 dot={false}
-                activeDot={{ r: 3, fill: "#BFFF00", strokeWidth: 0 }}
+                activeDot={{ r: 3, fill: limeHex, strokeWidth: 0 }}
               />
             </AreaChart>
           </ResponsiveContainer>

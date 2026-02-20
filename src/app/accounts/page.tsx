@@ -123,8 +123,8 @@ export default function AccountsPage() {
               duration={1.8}
               easing="easeOut"
               animationStyle="gentle"
-              className="!text-[28px] !font-semibold !text-white !justify-start !inline-flex font-ui"
-              numberClassName="font-ui !text-[28px] !font-semibold !text-white"
+              className="!text-[28px] !font-semibold !text-[var(--text-primary)] !justify-start !inline-flex font-ui"
+              numberClassName="font-ui !text-[28px] !font-semibold !text-[var(--text-primary)]"
             />
             <div className="flex items-center gap-1">
               <ArrowUpRight size={12} className="text-[var(--lime)]" />
@@ -159,8 +159,8 @@ export default function AccountsPage() {
               duration={1.8}
               easing="easeOut"
               animationStyle="gentle"
-              className="!text-[28px] !font-semibold !text-white !justify-start !inline-flex font-ui"
-              numberClassName="font-ui !text-[28px] !font-semibold !text-white"
+              className="!text-[28px] !font-semibold !text-[var(--text-primary)] !justify-start !inline-flex font-ui"
+              numberClassName="font-ui !text-[28px] !font-semibold !text-[var(--text-primary)]"
             />
             <div className="flex items-center gap-1">
               <ArrowUpRight size={12} className="text-[var(--lime)]" />
@@ -169,7 +169,7 @@ export default function AccountsPage() {
           </div>
           <div className="flex flex-1 flex-col gap-2 border border-[var(--bg-border)] bg-[var(--bg-surface)] p-6 transition-colors hover:bg-[rgba(255,255,255,0.02)]">
             <span className="font-mono text-xs text-[var(--text-tertiary)]">Linked Accounts</span>
-            <span className="font-ui text-[28px] font-semibold text-white">4</span>
+            <span className="font-ui text-[28px] font-semibold text-[var(--text-primary)]">4</span>
             <span className="font-mono text-xs text-[var(--text-muted)]">
               3 assets · 1 credit
             </span>
@@ -187,7 +187,7 @@ export default function AccountsPage() {
               <div className="flex items-start justify-between">
                 <div className="flex flex-col gap-1.5">
                   <span className="font-mono text-xs text-[var(--text-tertiary)]">{acc.type}</span>
-                  <span className="font-ui text-base font-semibold text-white">{acc.name}</span>
+                  <span className="font-ui text-base font-semibold text-[var(--text-primary)]">{acc.name}</span>
                 </div>
                 <div className="flex h-10 w-10 items-center justify-center bg-[var(--bg-border)]">
                   <acc.icon size={18} style={{ color: acc.iconColor }} />
@@ -216,7 +216,7 @@ export default function AccountsPage() {
                       colorScheme={acc.balanceNegative ? "custom" : "default"}
                     />
                     {!acc.balanceNegative && (
-                      <span className="font-ui text-[28px] font-semibold text-white" style={{ marginLeft: "-4px" }}>
+                      <span className="font-ui text-[28px] font-semibold text-[var(--text-primary)]" style={{ marginLeft: "-4px" }}>
                       </span>
                     )}
                   </div>

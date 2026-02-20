@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { Plus, Zap } from "lucide-react";
 import { ShinyText } from "@/components/lightswind/shiny-text";
 import {
@@ -69,6 +70,18 @@ const cards = [
 
 
 export default function CardsPage() {
+  const [isDark, setIsDark] = useState(true);
+  useEffect(() => {
+    const update = () => setIsDark(document.documentElement.classList.contains("dark"));
+    update();
+    const obs = new MutationObserver(update);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
+  const gridColor = isDark ? "#1A1A1A" : "#E4E4E4";
+  const axisColor = isDark ? "#6e6e6e" : "#888888";
+  const inactiveBarColor = isDark ? "#2A2A2A" : "#DDDDDD";
+
   return (
     <div className="flex flex-1 flex-col gap-8 px-12 py-8">
         {/* Header */}
@@ -158,7 +171,7 @@ export default function CardsPage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Zap size={12} style={{ color: card.accentHex }} />
-                    <span className="font-ui text-sm font-semibold text-white">Monthly Spending</span>
+                    <span className="font-ui text-sm font-semibold text-[var(--text-primary)]">Monthly Spending</span>
                   </div>
                   <span className="font-mono text-[11px] text-[var(--text-tertiary)]">Last 6 months</span>
                 </div>
@@ -168,15 +181,15 @@ export default function CardsPage() {
                     barSize={32}
                     margin={{ top: 4, right: 0, left: -24, bottom: 0 }}
                   >
-                    <CartesianGrid vertical={false} stroke="#1A1A1A" strokeDasharray="3 3" />
+                    <CartesianGrid vertical={false} stroke={gridColor} strokeDasharray="3 3" />
                     <XAxis
                       dataKey="month"
-                      tick={{ fontFamily: "JetBrains Mono", fontSize: 12, fill: "#6e6e6e" }}
+                      tick={{ fontFamily: "JetBrains Mono", fontSize: 12, fill: axisColor }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
-                      tick={{ fontFamily: "JetBrains Mono", fontSize: 12, fill: "#6e6e6e" }}
+                      tick={{ fontFamily: "JetBrains Mono", fontSize: 12, fill: axisColor }}
                       axisLine={false}
                       tickLine={false}
                       tickFormatter={(v) => `$${v / 1000}k`}
@@ -188,7 +201,7 @@ export default function CardsPage() {
                           fill={
                             idx === card.spendingData.length - 1
                               ? card.accentHex
-                              : "#2A2A2A"
+                              : inactiveBarColor
                           }
                         />
                       ))}

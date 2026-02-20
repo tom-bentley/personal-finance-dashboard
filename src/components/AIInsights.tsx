@@ -50,7 +50,7 @@ export default function AIInsights() {
     <div className="flex w-[360px] shrink-0 flex-col gap-6 bg-[var(--bg-surface)] p-6">
       {/* Header */}
       <div className="flex w-full items-center justify-between">
-        <span className="font-ui text-base font-semibold text-white">
+        <span className="font-ui text-base font-semibold text-[var(--text-primary)]">
           AI Insights
         </span>
         <button className="font-mono text-[11px] font-medium text-[var(--lime)] transition-opacity hover:opacity-70">
@@ -74,7 +74,7 @@ export default function AIInsights() {
               style={{ backgroundColor: item.dotColor }}
             />
             <div className="flex flex-1 flex-col gap-1">
-              <span className="font-mono text-[13px] font-medium text-white">
+              <span className="font-mono text-[13px] font-medium text-[var(--text-primary)]">
                 {item.title}
               </span>
               <span className="font-mono text-xs font-normal text-[var(--text-tertiary)]">

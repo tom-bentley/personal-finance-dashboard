@@ -48,32 +48,34 @@ export default function SpendingChart() {
         </button>
       </div>
 
-      {/* Recharts Bar Chart */}
-      <ResponsiveContainer width="100%" height={160}>
-        <BarChart data={data} barSize={56} margin={{ top: 4, right: 4, left: -16, bottom: 0 }}>
-          <CartesianGrid vertical={false} stroke={gridColor} strokeDasharray="3 3" />
-          <XAxis
-            dataKey="day"
-            tick={{ fontFamily: "JetBrains Mono", fontSize: 12, fill: axisColor }}
-            axisLine={false}
-            tickLine={false}
-          />
-          <YAxis
-            tick={{ fontFamily: "JetBrains Mono", fontSize: 12, fill: axisColor }}
-            axisLine={false}
-            tickLine={false}
-            tickFormatter={(v) => `$${v}`}
-          />
-          <Bar dataKey="amount" radius={[3, 3, 0, 0]}>
-            {data.map((entry) => (
-              <Cell
-                key={entry.day}
-                fill={entry.day === maxDay ? "var(--lime)" : barInactiveColor}
-              />
-            ))}
-          </Bar>
-        </BarChart>
-      </ResponsiveContainer>
+      {/* Chart fills all remaining height of the card */}
+      <div className="flex-1" style={{ minHeight: 0 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={data} barSize={56} margin={{ top: 4, right: 4, left: -16, bottom: 0 }}>
+            <CartesianGrid vertical={false} stroke={gridColor} strokeDasharray="3 3" />
+            <XAxis
+              dataKey="day"
+              tick={{ fontFamily: "JetBrains Mono", fontSize: 12, fill: axisColor }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <YAxis
+              tick={{ fontFamily: "JetBrains Mono", fontSize: 12, fill: axisColor }}
+              axisLine={false}
+              tickLine={false}
+              tickFormatter={(v) => `$${v}`}
+            />
+            <Bar dataKey="amount" radius={[3, 3, 0, 0]}>
+              {data.map((entry) => (
+                <Cell
+                  key={entry.day}
+                  fill={entry.day === maxDay ? "var(--lime)" : barInactiveColor}
+                />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   );
 }

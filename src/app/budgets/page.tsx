@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { Plus, TrendingDown } from "lucide-react";
 import { CountUp } from "@/components/lightswind/count-up";
 import { ShinyText } from "@/components/lightswind/shiny-text";
@@ -77,6 +78,17 @@ const pieData = budgetCategories.map((cat) => ({
 
 export default function BudgetsPage() {
   const totalSpent = budgetCategories.reduce((s, c) => s + c.spentNum, 0);
+  const [isDark, setIsDark] = useState(true);
+  useEffect(() => {
+    const update = () => setIsDark(document.documentElement.classList.contains("dark"));
+    update();
+    const obs = new MutationObserver(update);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
+  const textPrimaryHex = isDark ? "#FFFFFF" : "#0A0A0A";
+  const limeHex = isDark ? "#BFFF00" : "#7CB800";
+  const amberHex = isDark ? "#F59E0B" : "#D48000";
 
   return (
     <div className="flex flex-1 flex-col gap-8 px-12 py-8">
@@ -122,7 +134,7 @@ export default function BudgetsPage() {
                 className="!text-[32px] !font-semibold !justify-start !inline-flex font-ui"
                 numberClassName="font-ui !text-[32px] !font-semibold"
                 colorScheme="custom"
-                customColor={s.valueColor === "var(--text-primary)" ? "#FFFFFF" : s.valueColor === "var(--lime)" ? "#BFFF00" : "#F59E0B"}
+                customColor={s.valueColor === "var(--text-primary)" ? textPrimaryHex : s.valueColor === "var(--lime)" ? limeHex : amberHex}
               />
               {s.note && (
                 <span className="font-mono text-xs" style={{ color: s.noteColor ?? "var(--text-muted)" }}>
@@ -138,7 +150,7 @@ export default function BudgetsPage() {
           {/* Budget Categories Table */}
           <div className="flex flex-1 flex-col bg-[var(--bg-surface)]">
             <div className="flex items-center justify-between border-b border-[var(--bg-border)] px-6 py-4">
-              <span className="font-ui text-base font-semibold text-white">Budget Categories</span>
+              <span className="font-ui text-base font-semibold text-[var(--text-primary)]">Budget Categories</span>
               <div className="flex items-center gap-1.5">
                 <TrendingDown size={12} className="text-[var(--amber-warning)]" />
                 <span className="font-mono text-[11px] text-[var(--amber-warning)]">
@@ -157,7 +169,7 @@ export default function BudgetsPage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="h-1.5 w-1.5 rounded-sm" style={{ backgroundColor: cat.hexColor }} />
-                    <span className="font-mono text-[13px] font-medium text-white">{cat.label}</span>
+                    <span className="font-mono text-[13px] font-medium text-[var(--text-primary)]">{cat.label}</span>
                     {cat.status === "warning" && (
                       <Badge
                         shape="square"
@@ -194,7 +206,7 @@ export default function BudgetsPage() {
 
           {/* Pie Chart Panel */}
           <div className="flex w-[280px] shrink-0 flex-col gap-5 bg-[var(--bg-surface)] p-6">
-            <span className="font-ui text-base font-semibold text-white">Spending Breakdown</span>
+            <span className="font-ui text-base font-semibold text-[var(--text-primary)]">Spending Breakdown</span>
 
             <ResponsiveContainer width="100%" height={180}>
               <PieChart>
@@ -233,7 +245,7 @@ export default function BudgetsPage() {
             <div className="mt-auto border-t border-[var(--bg-border)] pt-4">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs text-[var(--text-tertiary)]">Total this month</span>
-                <span className="font-mono text-xs font-semibold text-white">
+                <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
                   ${totalSpent.toLocaleString()}
                 </span>
               </div>

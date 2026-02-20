@@ -48,7 +48,7 @@ export default function SettingsPage() {
               onClick={() => setActiveTab(tab)}
               className={`px-5 py-3 font-mono text-[13px] transition-colors ${
                 activeTab === tab
-                  ? "border-b-2 border-[var(--lime)] font-medium text-white"
+                  ? "border-b-2 border-[var(--lime)] font-medium text-[var(--text-primary)]"
                   : "font-normal text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]"
               }`}
             >
@@ -69,7 +69,7 @@ export default function SettingsPage() {
                 </span>
               </div>
               <div className="flex flex-1 flex-col gap-1">
-                <span className="font-ui text-lg font-semibold text-white">John Doe</span>
+                <span className="font-ui text-lg font-semibold text-[var(--text-primary)]">John Doe</span>
                 <span className="font-mono text-[13px] text-[var(--text-tertiary)]">
                   john.doe@example.com
                 </span>
@@ -86,7 +86,7 @@ export default function SettingsPage() {
             {/* Personal Information Form */}
             <div className="flex flex-col bg-[var(--bg-surface)]">
               <div className="border-b border-[var(--bg-border)] px-6 py-5">
-                <span className="font-ui text-base font-semibold text-white">
+                <span className="font-ui text-base font-semibold text-[var(--text-primary)]">
                   Personal Information
                 </span>
               </div>
@@ -100,7 +100,7 @@ export default function SettingsPage() {
                     <input
                       type="text"
                       defaultValue="John Doe"
-                      className="h-10 w-full border border-[#2A2A2A] bg-[var(--bg-border)] px-3.5 font-mono text-[13px] text-white outline-none focus:border-[var(--lime)]"
+                      className="h-10 w-full border border-[var(--bg-border)] bg-[var(--bg-surface)] px-3.5 font-mono text-[13px] text-[var(--text-primary)] outline-none focus:border-[var(--lime)]"
                     />
                   </div>
                   <div className="flex flex-1 flex-col gap-2">
@@ -110,7 +110,7 @@ export default function SettingsPage() {
                     <input
                       type="email"
                       defaultValue="john.doe@example.com"
-                      className="h-10 w-full border border-[#2A2A2A] bg-[var(--bg-border)] px-3.5 font-mono text-[13px] text-white outline-none focus:border-[var(--lime)]"
+                      className="h-10 w-full border border-[var(--bg-border)] bg-[var(--bg-surface)] px-3.5 font-mono text-[13px] text-[var(--text-primary)] outline-none focus:border-[var(--lime)]"
                     />
                   </div>
                 </div>
@@ -124,14 +124,14 @@ export default function SettingsPage() {
                     <input
                       type="tel"
                       defaultValue="+1 (555) 123-4567"
-                      className="h-10 w-full border border-[#2A2A2A] bg-[var(--bg-border)] px-3.5 font-mono text-[13px] text-white outline-none focus:border-[var(--lime)]"
+                      className="h-10 w-full border border-[var(--bg-border)] bg-[var(--bg-surface)] px-3.5 font-mono text-[13px] text-[var(--text-primary)] outline-none focus:border-[var(--lime)]"
                     />
                   </div>
                   <div className="flex flex-1 flex-col gap-2">
                     <label className="font-mono text-xs text-[var(--text-tertiary)]">
                       Currency
                     </label>
-                    <select className="h-10 w-full border border-[#2A2A2A] bg-[var(--bg-border)] px-3.5 font-mono text-[13px] text-white outline-none focus:border-[var(--lime)]">
+                    <select className="h-10 w-full border border-[var(--bg-border)] bg-[var(--bg-surface)] px-3.5 font-mono text-[13px] text-[var(--text-primary)] outline-none focus:border-[var(--lime)]">
                       <option>USD — US Dollar</option>
                       <option>EUR — Euro</option>
                       <option>GBP — British Pound</option>
@@ -145,7 +145,7 @@ export default function SettingsPage() {
                     <label className="font-mono text-xs text-[var(--text-tertiary)]">
                       Timezone
                     </label>
-                    <select className="h-10 w-full border border-[#2A2A2A] bg-[var(--bg-border)] px-3.5 font-mono text-[13px] text-white outline-none focus:border-[var(--lime)]">
+                    <select className="h-10 w-full border border-[var(--bg-border)] bg-[var(--bg-surface)] px-3.5 font-mono text-[13px] text-[var(--text-primary)] outline-none focus:border-[var(--lime)]">
                       <option>America/New_York (UTC-5)</option>
                       <option>America/Los_Angeles (UTC-8)</option>
                       <option>Europe/London (UTC+0)</option>
@@ -167,7 +167,7 @@ export default function SettingsPage() {
           {/* Right Column — Notifications */}
           <div className="w-[320px] shrink-0 flex flex-col bg-[var(--bg-surface)]">
             <div className="border-b border-[var(--bg-border)] px-6 py-5">
-              <span className="font-ui text-base font-semibold text-white">Notifications</span>
+              <span className="font-ui text-base font-semibold text-[var(--text-primary)]">Notifications</span>
             </div>
             <div className="flex flex-col p-6 gap-0">
               {[
@@ -183,7 +183,7 @@ export default function SettingsPage() {
                   }`}
                 >
                   <div className="flex flex-col gap-1">
-                    <span className="font-mono text-[13px] font-medium text-white">
+                    <span className="font-mono text-[13px] font-medium text-[var(--text-primary)]">
                       {item.label}
                     </span>
                     <span className="font-mono text-[11px] text-[var(--text-tertiary)]">
